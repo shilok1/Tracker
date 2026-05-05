@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Tracker</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background-color: #f1f8e9;
+      color: #222222;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .box {
+      width: 400px;
+      margin: auto;
+      background-color: #e0faff;
+      padding: 25px;
+      border: 3px solid #66bb6a;
+      border-radius: 12px;
+      box-shadow: 6px 6px 0px #ab47bc;
+    }
+
+    input {
+      padding: 8px;
+      width: 60%;
+      margin: 5px;
+      border: 2px solid #66bb6a;
+      border-radius: 5px;
+      font-family: inherit;
+    }
+
+    button {
+      padding: 8px 15px;
+      margin: 5px;
+      background-color: #81c784;
+      color: white;
+      border: 2px solid #4caf50;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #ce93d8;
+      border-color: #ab47bc;
+    }
+
+    .numbers {
+      margin-top: 20px;
+      background-color: #ffffff;
+      padding: 10px;
+      border: 2px dashed #ab47bc;
+      border-radius: 8px;
+      word-break: break-all;
+      overflow-wrap: break-word;
+      min-height: 50px;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #8e24aa;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  
+<div class="box">
+  <h2>Number Tracker</h2>
+
+  <div id="addForm">
+    <input type="number" id="numberInput" placeholder="Enter number">
+    <button onclick="addNumber()">Add</button>
+  </div>
+
+  <div id="searchForm" style="margin-top: 10px;">
+    <input type="number" id="searchInput" placeholder="Search number">
+    <button onclick="searchNumber()">Search</button>
+  </div>
+
+  <div style="margin-top: 10px;">
+    <button onclick="clearAll()">Clear all</button>
+  </div>
+
+  <div class="numbers">
+    <h3>Stored Numbers</h3>
+    <div id="numberList">No numbers added</div>
+  </div>
+
+  <div class="result" id="searchResult"></div>
+
+</div>
+
+<script>
+  let numbers = JSON.parse(localStorage.getItem('numbers')) || [];
+
+  function updateDisplay() {
+    const list = document.getElementById('numberList');
+    if (numbers.length > 0) {
+      list.innerHTML = numbers.join('<br>');
+    } else {
+      list.innerHTML = "No numbers added";
+    }
+  }
+
+  function addNumber() {
+    const input = document.getElementById('numberInput');
+    const val = input.value;
+    if (val !== "") {
+      numbers.push(val);
+      localStorage.setItem('numbers', JSON.stringify(numbers));
+      input.value = "";
+      updateDisplay();
+    }
+  }
+
+  function searchNumber() {
+    const input = document.getElementById('searchInput');
+    const val = input.value;
+    const resultDiv = document.getElementById('searchResult');
+    const positions = [];
+
+    numbers.forEach((num, index) => {
+      if (num === val) {
+        positions.push(index + 1);
+      }
+    });
+
+    if (positions.length > 0) {
+      resultDiv.innerText = "Numbers found at position: " + positions.join(',');
+    } else {
+      resultDiv.innerText = "Number not found";
+    }
+  }
+
+  function clearAll() {
+    numbers = [];
+    localStorage.removeItem('numbers');
+    document.getElementById('searchResult').innerText = "";
+    updateDisplay();
+  }
+
+  updateDisplay();
+</script>
+
+</body>
+</html>
